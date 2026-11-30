@@ -18,10 +18,7 @@ import service.CadastroService;
 import service.MatriculaService;
 import service.NegocioException;
 
-// Tela para lançar N1, N2, faltas e exame.
-// Quem calcula a média e a situação é o banco (procedures + trigger).
 public class TelaNotas extends BorderPane {
-
     private CadastroService cadastroService = new CadastroService();
     private MatriculaService matriculaService = new MatriculaService();
 
@@ -118,7 +115,6 @@ public class TelaNotas extends BorderPane {
             return;
         }
         try {
-            // replace para aceitar 7,5 ou 7.5
             double n1 = Double.parseDouble(txtN1.getText().replace(",", "."));
             double n2 = Double.parseDouble(txtN2.getText().replace(",", "."));
             int faltas = Integer.parseInt(txtFaltas.getText());

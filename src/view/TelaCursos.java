@@ -17,7 +17,6 @@ import service.CadastroService;
 import service.NegocioException;
 
 public class TelaCursos extends BorderPane {
-
     private CadastroService service = new CadastroService();
     private TableView<Curso> tabela = new TableView<>();
     private TextField txtNome = new TextField();
@@ -33,7 +32,6 @@ public class TelaCursos extends BorderPane {
         addColuna("Nome", "nome");
         addColuna("Carga horária", "cargaHorariaTotal");
         addColuna("Turno", "turno");
-        // ao clicar numa linha da tabela, joga os dados no formulário
         tabela.setOnMouseClicked(e -> {
             if (tabela.getSelectionModel().getSelectedItem() != null) {
                 preencher(tabela.getSelectionModel().getSelectedItem());

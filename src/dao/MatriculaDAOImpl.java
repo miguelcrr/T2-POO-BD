@@ -11,11 +11,7 @@ import java.util.List;
 import model.Matricula;
 import util.ConexaoBD;
 
-// As regras de matrícula e de notas estão no banco (procedures e triggers).
-// Aqui o Java só chama as procedures com CALL e lê a view vw_boletim.
 public class MatriculaDAOImpl implements MatriculaDAO {
-
-    // matricular = CALL sp_matricular_aluno (confere status, vagas e pré-requisito)
     @Override
     public void inserir(Matricula m) throws SQLException {
         Connection con = ConexaoBD.getConexao();
@@ -26,7 +22,6 @@ public class MatriculaDAOImpl implements MatriculaDAO {
         con.close();
     }
 
-    // atualizar = lançar as notas
     @Override
     public void atualizar(Matricula m) throws SQLException {
         lancarNotas(m.getIdMatricula(), m.getN1(), m.getN2(), m.getFaltas());
@@ -127,7 +122,6 @@ public class MatriculaDAOImpl implements MatriculaDAO {
         m.setIdTurma(rs.getInt("id_turma"));
         m.setDisciplina(rs.getString("disciplina"));
         m.setSemestre(rs.getString("semestre"));
-        // as notas podem estar vazias (NULL) no banco, por isso getObject
         m.setN1(rs.getObject("n1", Double.class));
         m.setN2(rs.getObject("n2", Double.class));
         m.setExame(rs.getObject("exame", Double.class));

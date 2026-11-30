@@ -1,8 +1,6 @@
 package model;
 
-// Uma linha da view vw_turmas_lotacao
 public class LotacaoTurma {
-
     private int idTurma;
     private String semestre;
     private String disciplina;

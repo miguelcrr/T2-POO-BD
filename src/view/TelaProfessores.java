@@ -20,7 +20,6 @@ import service.CadastroService;
 import service.NegocioException;
 
 public class TelaProfessores extends BorderPane {
-
     private CadastroService service = new CadastroService();
     private TableView<Professor> tabela = new TableView<>();
     private TextField txtNome = new TextField();
@@ -35,11 +34,10 @@ public class TelaProfessores extends BorderPane {
         setPadding(new Insets(10));
 
         addColuna("ID", "idProfessor");
-        addColuna("Identificação", "identificacao"); // usa o getIdentificacao() (polimorfismo)
+        addColuna("Identificação", "identificacao");
         addColuna("CPF", "cpf");
         addColuna("E-mail", "email");
         addColuna("Admissão", "dataAdmissao");
-        // ao clicar numa linha da tabela, joga os dados no formulário
         tabela.setOnMouseClicked(e -> {
             if (tabela.getSelectionModel().getSelectedItem() != null) {
                 preencher(tabela.getSelectionModel().getSelectedItem());

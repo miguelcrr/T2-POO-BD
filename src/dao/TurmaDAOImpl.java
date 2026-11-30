@@ -11,8 +11,6 @@ import model.Turma;
 import util.ConexaoBD;
 
 public class TurmaDAOImpl implements TurmaDAO {
-
-    // a lotação (matriculados) vem da view vw_turmas_lotacao
     private static final String SELECT =
             "SELECT turma.*, disciplina.nome AS nome_disciplina, professor.nome AS nome_professor, "
           + "vw_turmas_lotacao.matriculados "

@@ -1,7 +1,6 @@
 package model;
 
 public class Disciplina {
-
     private int idDisciplina;
     private int idCurso;
     private String nomeCurso;

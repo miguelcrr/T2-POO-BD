@@ -1,8 +1,3 @@
--- ============================================
--- SGA - Sistema de Gestao Academica
--- 01 - Criacao do banco e das tabelas
--- ============================================
-
 DROP SCHEMA IF EXISTS sga;
 CREATE SCHEMA sga;
 USE sga;
@@ -24,7 +19,6 @@ CREATE TABLE disciplina (
     FOREIGN KEY (id_curso) REFERENCES curso(id_curso)
 );
 
--- autorrelacionamento: uma disciplina pode exigir outra
 CREATE TABLE pre_requisito (
     id_disciplina INT NOT NULL,
     id_disciplina_requisito INT NOT NULL,
@@ -60,7 +54,7 @@ CREATE TABLE turma (
     id_turma INT AUTO_INCREMENT PRIMARY KEY,
     id_disciplina INT NOT NULL,
     id_professor INT NOT NULL,
-    semestre CHAR(6) NOT NULL,          -- formato 2026.2
+    semestre CHAR(6) NOT NULL,
     vagas INT NOT NULL DEFAULT 40 CHECK (vagas > 0),
     total_aulas INT NOT NULL DEFAULT 40 CHECK (total_aulas > 0),
     FOREIGN KEY (id_disciplina) REFERENCES disciplina(id_disciplina),
@@ -78,22 +72,20 @@ CREATE TABLE matricula (
     faltas INT NOT NULL DEFAULT 0 CHECK (faltas >= 0),
     media_final DECIMAL(4,2),
     situacao VARCHAR(25) NOT NULL DEFAULT 'Cursando',
-    UNIQUE (id_aluno, id_turma),        -- o aluno nao pode se matricular 2x na mesma turma
+    UNIQUE (id_aluno, id_turma),
     FOREIGN KEY (id_aluno) REFERENCES aluno(id_aluno),
     FOREIGN KEY (id_turma) REFERENCES turma(id_turma)
 );
 
--- historico de alteracao de notas (preenchido pela trigger)
 CREATE TABLE log_nota (
     id_log INT AUTO_INCREMENT PRIMARY KEY,
     id_matricula INT NOT NULL,
-    campo VARCHAR(10) NOT NULL,         -- n1, n2 ou exame
+    campo VARCHAR(10) NOT NULL,
     valor_anterior DECIMAL(4,2),
     valor_novo DECIMAL(4,2),
     data_alteracao DATETIME DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (id_matricula) REFERENCES matricula(id_matricula)
 );
 
--- indices nas colunas mais buscadas
 CREATE INDEX idx_aluno_nome ON aluno(nome);
 CREATE INDEX idx_turma_semestre ON turma(semestre);

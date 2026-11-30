@@ -2,14 +2,11 @@ package model;
 
 import util.Validador;
 
-// Classe abstrata: Aluno e Professor herdam dela
 public abstract class Pessoa {
-
     private String nome;
     private String cpf;
     private String email;
 
-    // Polimorfismo: aluno devolve o RA, professor devolve titulação + nome
     public abstract String getIdentificacao();
 
     public String getNome() {
@@ -31,7 +28,7 @@ public abstract class Pessoa {
         if (!Validador.cpfValido(cpf)) {
             throw new IllegalArgumentException("CPF inválido: " + cpf);
         }
-        this.cpf = cpf.replaceAll("[^0-9]", ""); // guarda só os números
+        this.cpf = cpf.replaceAll("[^0-9]", "");
     }
 
     public String getEmail() {

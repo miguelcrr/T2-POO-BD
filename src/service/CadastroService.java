@@ -19,35 +19,26 @@ import model.Disciplina;
 import model.Professor;
 import model.Turma;
 
-// Serviço dos cadastros. Chama o DAO e, se der erro no banco,
-// transforma a SQLException em NegocioException para a tela mostrar.
-// Regra usada no salvar: id 0 = registro novo (insere), senão atualiza.
 public class CadastroService {
-
     private CursoDAO cursoDAO = new CursoDAOImpl();
     private DisciplinaDAO disciplinaDAO = new DisciplinaDAOImpl();
     private ProfessorDAO professorDAO = new ProfessorDAOImpl();
     private AlunoDAO alunoDAO = new AlunoDAOImpl();
     private TurmaDAO turmaDAO = new TurmaDAOImpl();
 
-    // monta a mensagem de erro a partir do erro do banco
     public static NegocioException erro(SQLException e) {
-        // 45000 = erro lançado pelas nossas procedures/triggers (SIGNAL)
         if ("45000".equals(e.getSQLState())) {
             return new NegocioException(e.getMessage());
         }
-        // 1062 = valor repetido em campo UNIQUE
         if (e.getErrorCode() == 1062) {
             return new NegocioException("Já existe um cadastro com esse CPF, e-mail, RA ou nome.");
         }
-        // 1451 = registro usado em outra tabela (chave estrangeira)
         if (e.getErrorCode() == 1451) {
             return new NegocioException("Não é possível excluir: o registro está sendo usado em outro cadastro.");
         }
         return new NegocioException("Erro no banco de dados: " + e.getMessage());
     }
 
-    // ---------- CURSO ----------
     public List<Curso> listarCursos() throws NegocioException {
         try {
             return cursoDAO.listarTodos();
@@ -76,7 +67,6 @@ public class CadastroService {
         }
     }
 
-    // ---------- DISCIPLINA ----------
     public List<Disciplina> listarDisciplinas() throws NegocioException {
         try {
             return disciplinaDAO.listarTodos();
@@ -105,7 +95,6 @@ public class CadastroService {
         }
     }
 
-    // ---------- PROFESSOR ----------
     public List<Professor> listarProfessores() throws NegocioException {
         try {
             return professorDAO.listarTodos();
@@ -134,7 +123,6 @@ public class CadastroService {
         }
     }
 
-    // ---------- ALUNO ----------
     public List<Aluno> listarAlunos() throws NegocioException {
         try {
             return alunoDAO.listarTodos();
@@ -163,7 +151,6 @@ public class CadastroService {
         }
     }
 
-    // ---------- TURMA ----------
     public List<Turma> listarTurmas() throws NegocioException {
         try {
             return turmaDAO.listarTodos();

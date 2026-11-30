@@ -5,9 +5,7 @@ import java.util.Optional;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 
-// Métodos prontos para mostrar mensagens
 public class Alerta {
-
     public static void erro(String mensagem) {
         Alert a = new Alert(Alert.AlertType.ERROR);
         a.setTitle("Erro");

@@ -1,14 +1,5 @@
--- ============================================
--- SGA - 02 - Functions, Views, Procedures e Triggers
--- Rodar depois do 01 e antes do 03
--- ============================================
 USE sga;
 
--- ============================================
--- FUNCTIONS
--- ============================================
-
--- RN01 e RN03: calcula a média final
 DELIMITER //
 
 CREATE FUNCTION fn_calcular_media(p_n1 DECIMAL(4,2), p_n2 DECIMAL(4,2), p_exame DECIMAL(4,2))
@@ -23,7 +14,6 @@ BEGIN
 
     SET v_media = (p_n1 + p_n2) / 2;
 
-    -- se ficou de exame e já fez o exame
     IF p_exame IS NOT NULL AND v_media >= 4 AND v_media < 7 THEN
         SET v_media = (v_media + p_exame) / 2;
     END IF;
@@ -33,8 +23,6 @@ END //
 
 DELIMITER ;
 
-
--- Frequência em % = (total de aulas - faltas) / total de aulas * 100
 DELIMITER //
 
 CREATE FUNCTION fn_frequencia(p_id_matricula INT)
@@ -55,8 +43,6 @@ END //
 
 DELIMITER ;
 
-
--- RN02, RN03 e RN04: devolve a situação do aluno na turma
 DELIMITER //
 
 CREATE FUNCTION fn_situacao(p_id_matricula INT)
@@ -73,12 +59,10 @@ BEGIN
     FROM matricula
     WHERE id_matricula = p_id_matricula;
 
-    -- ainda não tem as duas notas
     IF v_n1 IS NULL OR v_n2 IS NULL THEN
         RETURN 'Cursando';
     END IF;
 
-    -- RN04: frequência mínima de 75%
     IF fn_frequencia(p_id_matricula) < 75 THEN
         RETURN 'Reprovado por falta';
     END IF;
@@ -93,7 +77,6 @@ BEGIN
         RETURN 'Reprovado por nota';
     END IF;
 
-    -- média entre 4 e 6,9
     IF v_exame IS NULL THEN
         RETURN 'Em exame';
     END IF;
@@ -107,8 +90,6 @@ END //
 
 DELIMITER ;
 
-
--- (opcional) Coeficiente de rendimento: média ponderada pela carga horária
 DELIMITER //
 
 CREATE FUNCTION fn_cr_aluno(p_id_aluno INT)
@@ -131,11 +112,6 @@ END //
 
 DELIMITER ;
 
-
--- ============================================
--- VIEWS
--- ============================================
-
 CREATE VIEW vw_boletim AS
 SELECT
     matricula.id_matricula,
@@ -157,8 +133,6 @@ INNER JOIN aluno ON aluno.id_aluno = matricula.id_aluno
 INNER JOIN turma ON turma.id_turma = matricula.id_turma
 INNER JOIN disciplina ON disciplina.id_disciplina = turma.id_disciplina;
 
-
--- LEFT JOIN para aparecer também turma sem nenhum aluno
 CREATE VIEW vw_turmas_lotacao AS
 SELECT
     turma.id_turma,
@@ -174,7 +148,6 @@ INNER JOIN disciplina ON disciplina.id_disciplina = turma.id_disciplina
 INNER JOIN professor ON professor.id_professor = turma.id_professor
 LEFT JOIN matricula ON matricula.id_turma = turma.id_turma
 GROUP BY turma.id_turma, turma.semestre, disciplina.nome, professor.nome, turma.vagas;
-
 
 CREATE VIEW vw_desempenho_turma AS
 SELECT
@@ -194,12 +167,6 @@ INNER JOIN disciplina ON disciplina.id_disciplina = turma.id_disciplina
 INNER JOIN matricula ON matricula.id_turma = turma.id_turma
 GROUP BY turma.id_turma, turma.semestre, disciplina.nome;
 
-
--- ============================================
--- STORED PROCEDURES
--- ============================================
-
--- Matricula o aluno conferindo RN09 (status), RN05 (vagas) e RN06 (pré-requisitos)
 DELIMITER //
 
 CREATE PROCEDURE sp_matricular_aluno(
@@ -214,7 +181,6 @@ BEGIN
     DECLARE v_qtd_requisitos INT;
     DECLARE v_qtd_aprovados INT;
 
-    -- RN09: só aluno Ativo pode se matricular
     SELECT status INTO v_status
     FROM aluno
     WHERE id_aluno = p_id_aluno;
@@ -224,7 +190,6 @@ BEGIN
         SET MESSAGE_TEXT = 'Aluno trancado ou formado não pode se matricular.';
     END IF;
 
-    -- RN05: a turma precisa ter vaga
     SELECT vagas, id_disciplina INTO v_vagas, v_id_disciplina
     FROM turma
     WHERE id_turma = p_id_turma;
@@ -238,12 +203,10 @@ BEGIN
         SET MESSAGE_TEXT = 'Turma sem vagas disponíveis.';
     END IF;
 
-    -- RN06: quantos pré-requisitos a disciplina tem
     SELECT COUNT(*) INTO v_qtd_requisitos
     FROM pre_requisito
     WHERE id_disciplina = v_id_disciplina;
 
-    -- e em quantos deles o aluno já foi aprovado
     SELECT COUNT(DISTINCT pre_requisito.id_disciplina_requisito) INTO v_qtd_aprovados
     FROM pre_requisito
     INNER JOIN turma ON turma.id_disciplina = pre_requisito.id_disciplina_requisito
@@ -263,8 +226,6 @@ END //
 
 DELIMITER ;
 
-
--- Lança N1, N2 e faltas e recalcula a média e a situação
 DELIMITER //
 
 CREATE PROCEDURE sp_lancar_notas(
@@ -276,7 +237,6 @@ CREATE PROCEDURE sp_lancar_notas(
 BEGIN
     DECLARE v_situacao VARCHAR(25);
 
-    -- RN07
     IF p_n1 < 0 OR p_n1 > 10 OR p_n2 < 0 OR p_n2 > 10 THEN
         SIGNAL SQLSTATE '45000'
         SET MESSAGE_TEXT = 'As notas devem estar entre 0 e 10.';
@@ -296,8 +256,6 @@ END //
 
 DELIMITER ;
 
-
--- Lança a nota do exame (só para quem está "Em exame")
 DELIMITER //
 
 CREATE PROCEDURE sp_lancar_exame(
@@ -335,8 +293,6 @@ END //
 
 DELIMITER ;
 
-
--- Histórico do aluno ordenado por semestre
 DELIMITER //
 
 CREATE PROCEDURE sp_historico_aluno(
@@ -351,12 +307,6 @@ END //
 
 DELIMITER ;
 
-
--- ============================================
--- TRIGGERS
--- ============================================
-
--- Não deixa matricular se a turma estiver cheia
 DELIMITER //
 
 CREATE TRIGGER trg_valida_vagas
@@ -382,9 +332,6 @@ END //
 
 DELIMITER ;
 
-
--- Recalcula a média e a situação sempre que a matrícula é alterada.
--- Aqui usamos os valores NEW (os que estão sendo gravados agora).
 DELIMITER //
 
 CREATE TRIGGER trg_atualiza_situacao
@@ -422,9 +369,6 @@ END //
 
 DELIMITER ;
 
-
--- RN08: grava no log_nota cada nota alterada
--- (IFNULL troca o NULL por -1 para conseguir comparar quando a nota ainda não existia)
 DELIMITER //
 
 CREATE TRIGGER trg_auditoria_nota
@@ -449,8 +393,6 @@ END //
 
 DELIMITER ;
 
-
--- (opcional) Não deixa excluir aluno que já tem matrícula
 DELIMITER //
 
 CREATE TRIGGER trg_bloqueia_exclusao_aluno

@@ -12,7 +12,6 @@ import model.Aluno;
 import util.ConexaoBD;
 
 public class AlunoDAOImpl implements AlunoDAO {
-
     @Override
     public void inserir(Aluno a) throws SQLException {
         String sql = "INSERT INTO aluno (ra, nome, cpf, email, data_nascimento, id_curso, status) "
@@ -48,7 +47,6 @@ public class AlunoDAOImpl implements AlunoDAO {
         con.close();
     }
 
-    // se o aluno tiver matrícula, a trigger trg_bloqueia_exclusao_aluno não deixa excluir
     @Override
     public void excluir(int id) throws SQLException {
         Connection con = ConexaoBD.getConexao();

@@ -4,7 +4,6 @@ import java.sql.SQLException;
 import java.util.List;
 
 public interface GenericDAO<T> {
-
     void inserir(T obj) throws SQLException;
 
     void atualizar(T obj) throws SQLException;

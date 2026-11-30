@@ -8,7 +8,6 @@ import model.DesempenhoTurma;
 import model.LotacaoTurma;
 
 public class RelatorioService {
-
     private RelatorioDAO dao = new RelatorioDAO();
 
     public List<LotacaoTurma> lotacao() throws NegocioException {

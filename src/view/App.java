@@ -10,9 +10,7 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
-// Janela principal com o menu do sistema
 public class App extends Application {
-
     private BorderPane raiz;
 
     @Override

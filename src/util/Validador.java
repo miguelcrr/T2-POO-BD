@@ -1,8 +1,6 @@
 package util;
 
 public class Validador {
-
-    // Confere os dois dígitos verificadores do CPF
     public static boolean cpfValido(String cpf) {
         if (cpf == null) {
             return false;

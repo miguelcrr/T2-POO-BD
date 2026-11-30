@@ -3,12 +3,11 @@ package model;
 import java.time.LocalDate;
 
 public class Aluno extends Pessoa {
-
     private int idAluno;
     private String ra;
     private LocalDate dataNascimento;
     private int idCurso;
-    private String nomeCurso; // só para mostrar na tabela
+    private String nomeCurso;
     private String status = "Ativo";
 
     @Override

@@ -10,7 +10,6 @@ import dao.MatriculaDAOImpl;
 import model.Matricula;
 
 public class MatriculaService {
-
     private MatriculaDAO dao = new MatriculaDAOImpl();
 
     public void matricular(int idAluno, int idTurma) throws NegocioException {
@@ -48,7 +47,6 @@ public class MatriculaService {
         }
     }
 
-    // Histórico do aluno. Ordenamos a lista por semestre usando um Comparator.
     public List<Matricula> historico(int idAluno) throws NegocioException {
         try {
             List<Matricula> lista = dao.historicoAluno(idAluno);

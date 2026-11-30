@@ -19,7 +19,6 @@ import service.CadastroService;
 import service.NegocioException;
 
 public class TelaTurmas extends BorderPane {
-
     private CadastroService service = new CadastroService();
     private TableView<Turma> tabela = new TableView<>();
     private ComboBox<Disciplina> cbDisciplina = new ComboBox<>();
@@ -39,7 +38,6 @@ public class TelaTurmas extends BorderPane {
         addColuna("Vagas", "vagas");
         addColuna("Matriculados", "matriculados");
         addColuna("Aulas", "totalAulas");
-        // ao clicar numa linha da tabela, joga os dados no formulário
         tabela.setOnMouseClicked(e -> {
             if (tabela.getSelectionModel().getSelectedItem() != null) {
                 preencher(tabela.getSelectionModel().getSelectedItem());

@@ -12,9 +12,7 @@ import model.LotacaoTurma;
 import service.NegocioException;
 import service.RelatorioService;
 
-// Mostra as views vw_turmas_lotacao e vw_desempenho_turma
 public class TelaRelatorios extends VBox {
-
     private RelatorioService service = new RelatorioService();
     private TableView<LotacaoTurma> tabelaLotacao = new TableView<>();
     private TableView<DesempenhoTurma> tabelaDesempenho = new TableView<>();

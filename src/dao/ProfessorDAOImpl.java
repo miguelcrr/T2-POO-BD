@@ -12,7 +12,6 @@ import model.Professor;
 import util.ConexaoBD;
 
 public class ProfessorDAOImpl implements ProfessorDAO {
-
     @Override
     public void inserir(Professor p) throws SQLException {
         String sql = "INSERT INTO professor (nome, cpf, email, titulacao, data_admissao) VALUES (?, ?, ?, ?, ?)";

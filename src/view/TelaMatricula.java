@@ -18,9 +18,7 @@ import service.CadastroService;
 import service.MatriculaService;
 import service.NegocioException;
 
-// Tela para matricular o aluno e ver o histórico dele
 public class TelaMatricula extends BorderPane {
-
     private CadastroService cadastroService = new CadastroService();
     private MatriculaService matriculaService = new MatriculaService();
 
@@ -87,8 +85,6 @@ public class TelaMatricula extends BorderPane {
         }
     }
 
-    // A procedure sp_matricular_aluno confere status, vagas e pré-requisito.
-    // Se alguma regra falhar, a mensagem do banco aparece no alerta.
     private void matricular() {
         if (cbAluno.getValue() == null || cbTurma.getValue() == null) {
             Alerta.erro("Escolha o aluno e a turma.");

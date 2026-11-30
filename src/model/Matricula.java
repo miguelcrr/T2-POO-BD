@@ -1,9 +1,6 @@
 package model;
 
-// A média final e a situação NÃO são calculadas aqui:
-// quem calcula é o banco (functions + trigger). O Java só lê o resultado.
 public class Matricula {
-
     private int idMatricula;
     private int idAluno;
     private String nomeAluno;

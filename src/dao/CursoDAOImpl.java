@@ -11,7 +11,6 @@ import model.Curso;
 import util.ConexaoBD;
 
 public class CursoDAOImpl implements CursoDAO {
-
     @Override
     public void inserir(Curso c) throws SQLException {
         String sql = "INSERT INTO curso (nome, carga_horaria_total, turno) VALUES (?, ?, ?)";
@@ -73,7 +72,6 @@ public class CursoDAOImpl implements CursoDAO {
         return lista;
     }
 
-    // transforma a linha do banco em um objeto Curso
     private Curso montar(ResultSet rs) throws SQLException {
         Curso c = new Curso();
         c.setIdCurso(rs.getInt("id_curso"));

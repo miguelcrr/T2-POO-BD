@@ -3,7 +3,6 @@ package model;
 import java.time.LocalDate;
 
 public class Professor extends Pessoa {
-
     private int idProfessor;
     private String titulacao = "Especialista";
     private LocalDate dataAdmissao;

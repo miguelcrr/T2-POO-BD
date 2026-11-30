@@ -4,9 +4,7 @@ import javafx.scene.control.Tab;
 import javafx.scene.control.TabPane;
 import javafx.scene.layout.BorderPane;
 
-// Junta as 5 telas de cadastro em abas
 public class TelaCadastros extends BorderPane {
-
     public TelaCadastros() {
         TelaCursos cursos = new TelaCursos();
         TelaDisciplinas disciplinas = new TelaDisciplinas();
@@ -20,7 +18,6 @@ public class TelaCadastros extends BorderPane {
         Tab abaAlunos = new Tab("Alunos", alunos);
         Tab abaTurmas = new Tab("Turmas", turmas);
 
-        // quando troca de aba, recarrega (para os combos pegarem cadastros novos)
         abaCursos.setOnSelectionChanged(e -> { if (abaCursos.isSelected()) cursos.carregar(); });
         abaDisciplinas.setOnSelectionChanged(e -> { if (abaDisciplinas.isSelected()) disciplinas.carregar(); });
         abaProfessores.setOnSelectionChanged(e -> { if (abaProfessores.isSelected()) professores.carregar(); });

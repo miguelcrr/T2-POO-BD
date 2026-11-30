@@ -11,7 +11,6 @@ import model.Disciplina;
 import util.ConexaoBD;
 
 public class DisciplinaDAOImpl implements DisciplinaDAO {
-
     @Override
     public void inserir(Disciplina d) throws SQLException {
         String sql = "INSERT INTO disciplina (id_curso, nome, carga_horaria, periodo) VALUES (?, ?, ?, ?)";

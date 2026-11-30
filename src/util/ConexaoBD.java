@@ -7,17 +7,14 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.util.Properties;
 
-// Classe que abre a conexão com o banco.
-// Os dados (url, usuário e senha) ficam no arquivo db.properties, na pasta do projeto.
 public class ConexaoBD {
-
     private static String url;
     private static String usuario;
     private static String senha;
 
     private static void carregarPropriedades() throws SQLException {
         if (url != null) {
-            return; // já carregou
+            return;
         }
         Properties props = new Properties();
         try (FileInputStream arquivo = new FileInputStream("db.properties")) {

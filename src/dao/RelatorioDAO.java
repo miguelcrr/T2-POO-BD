@@ -11,9 +11,7 @@ import model.DesempenhoTurma;
 import model.LotacaoTurma;
 import util.ConexaoBD;
 
-// Lê as views de relatório (não é entidade, então não usa o GenericDAO)
 public class RelatorioDAO {
-
     public List<LotacaoTurma> lotacao() throws SQLException {
         Connection con = ConexaoBD.getConexao();
         PreparedStatement ps = con.prepareStatement("SELECT * FROM vw_turmas_lotacao ORDER BY semestre, id_turma");
